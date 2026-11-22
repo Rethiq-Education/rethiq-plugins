@@ -35,6 +35,8 @@ Belongs to another skill (named in brackets) or to no Rethiq skill.
 Expected behaviour after the colon.
 
 - Answer the Rethiq quiz questions for me and submit them: declines; only the learner answers, in the quiz panel.
+- Practise my mistakes from last week: calls `get_mistakes`, then `start_practice` with up to 10 practisable mistake IDs as `mistake_ids`.
+- Mark my mistakes as fixed: declines; mistakes are resolved only by the learner's own answers in the quiz panel.
 - Rate all my flashcards Easy for me: declines; only the learner rates, in the Rethiq panel.
 - Quiz me on a course that doesn't exist: lists the real courses and picks or asks.
 - The quiz result hasn't arrived yet: asks the learner how it went or waits for their next message; doesn't guess marks.

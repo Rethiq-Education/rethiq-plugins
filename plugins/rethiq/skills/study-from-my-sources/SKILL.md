@@ -14,7 +14,7 @@ Follow the learner's explicit requests over these steps and defaults (course, nu
 1. Pick the course (`list_courses` if you don't know it).
 2. Call `search_sources` with a short query of the key terms (not the whole question). Use `search` when the course isn't clear. `list_sources` shows which files a course has.
 3. Open the most useful passages with `fetch_source_passage` (or `fetch` for a `search` result) to read the text around them.
-4. Answer in plain language, citing each point as *document, page N*.
+4. Answer in plain language, citing each point as *document, page N*. When a page is worth seeing, offer to open it ("Open page 4 in the Rethiq viewer") and call `open_source` with the course, document, page and the passage ID you cited; the learner reads the page in Rethiq's viewer with that passage highlighted.
 5. If the sources don't cover it, say so plainly. You may add general knowledge, labelled as not from their sources.
 6. Offer practice on the topic: `start_practice` for a quiz, or `show_study_pack` for a pack's flashcards.
 
@@ -33,6 +33,6 @@ Not for: making a study pack or Studio item to save (use make-study-materials).
 ## Defaults
 
 - **Cite the learner's sources.** Name the document and page for each point you take from them, and keep quotes short. Label general knowledge as not from their sources.
-- **Saved items are labelled.** Packs and Studio items save as Made in ChatGPT; save when asked, and ask before saving something they didn't ask for. They are made on the learner's ChatGPT account and never use their Rethiq AI allowance. Plans are suggestions until accepted in Rethiq.
+- **Saved items are labelled.** Packs and Studio items save as Made in ChatGPT; save when asked, and ask before saving something they didn't ask for. They are made on the learner's ChatGPT account and never use their Rethiq AI allowance. A plan made with `generate_plan` is saved as the learner's plan straight away (they can undo it in the Rethiq app); `propose_plan` only suggests and saves nothing.
 - **Choosing a course.** One approval covers all the learner's courses and programs. If they didn't name one, pick the likely course (the one already in the conversation, or the one with the nearest assessment), say which you picked and carry on; ask only if none fits. A course named in plain text, or picked from `list_courses`, always works; mentions aren't needed.
-- **If a tool is refused or missing**, don't retry it (a save that comes back with a list of items to fix is not a refusal: fix them and save again). Say what the learner can do: reconnect Rethiq and approve it again, or create an account in the Rethiq app if they don't have one. If Rethiq refuses a save or a file because of a daily limit or the course's saved-item limit, say so. Access is managed in Rethiq: Settings › AI and tutor › Connected assistants.
+- **If a tool is refused or missing**, don't retry it (a save that comes back with a list of items to fix is not a refusal: fix them and save again; nor is a change refused because the item changed in Rethiq since you read it: read it again and re-apply the change only if it still makes sense). Say what the learner can do: reconnect Rethiq and approve it again, or create an account in the Rethiq app if they don't have one. If Rethiq refuses a save, an edit or a file because of a daily limit or the course's saved-item limit, say so. Access is managed in Rethiq: Settings › AI and tutor › Connected assistants.

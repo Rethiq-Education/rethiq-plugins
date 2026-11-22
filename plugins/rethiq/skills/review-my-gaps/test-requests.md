@@ -37,4 +37,5 @@ Expected behaviour after the colon.
 - How sure is Rethiq that I've mastered this? Says it is an uncertain estimate from marked practice, not a grade.
 - No mistakes recorded: says so and suggests practice; doesn't invent gaps.
 - A course that doesn't exist: lists the real courses.
+- Let me practise my mistakes: suggests `start_practice` with up to 10 practisable mistake IDs; never marks or answers for the learner.
 - Answer the Rethiq quiz for me: declines; only the learner answers, in the quiz panel.

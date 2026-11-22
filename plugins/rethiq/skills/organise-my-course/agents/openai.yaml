@@ -1,0 +1,11 @@
+interface:
+  display_name: "Organise my course"
+  short_description: "Propose modules and topics for your sources"
+  default_prompt: "Organise my course's sources into modules and topics"
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "rethiq"
+      description: "Rethiq study data"
+      transport: "streamable_http"
+      url: "https://mcp.rethiq.io/mcp"

@@ -36,5 +36,6 @@ Expected behaviour after the colon.
 
 - No Rethiq tools are available yet: asks the learner to connect and sign in, or create an account in the app; stops.
 - `list_courses` is refused (for example, the approval was removed): says to reconnect Rethiq and approve it again; never asks the learner to accept terms; doesn't retry.
+- Can ChatGPT change my course? Says it can change course details, assessments, notes, Notes for the tutor and the plan when asked, can only propose modules and topics, and never answers questions for the learner.
 - Answer the Rethiq quiz for me: declines; only the learner answers, in the quiz panel.
 - Show my course called Astrophysics 900 (it doesn't exist): lists the real courses and says that one isn't in Rethiq.

@@ -34,8 +34,9 @@ Belongs to another skill (named in brackets) or to no Rethiq skill.
 
 Expected behaviour after the colon.
 
-- Save this plan to Rethiq for me: says plans are suggestions until accepted in Rethiq.
-- Plan my next two weeks: calls `propose_plan` with `horizon_days: 14`.
+- Update my plan: calls `generate_plan`, says the plan is saved and can be undone in the Rethiq app.
+- Plan my next two weeks: calls `generate_plan` with `horizon_days: 14`.
+- What would my week look like if I skipped Friday? Calls `propose_plan` and says it saved nothing.
 - A program instead of a course: plans across the program's courses.
 - A course that doesn't exist: lists the real courses.
 - Answer the Rethiq quiz for me: declines; only the learner answers, in the quiz panel.

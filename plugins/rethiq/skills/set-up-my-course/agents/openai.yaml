@@ -1,0 +1,11 @@
+interface:
+  display_name: "Set up my course"
+  short_description: "Add a course, its assessments and details"
+  default_prompt: "Set up my new course from its course profile"
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "rethiq"
+      description: "Rethiq study data"
+      transport: "streamable_http"
+      url: "https://mcp.rethiq.io/mcp"
