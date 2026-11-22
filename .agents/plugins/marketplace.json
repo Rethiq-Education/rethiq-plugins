@@ -1,0 +1,20 @@
+{
+  "name": "rethiq",
+  "interface": {
+    "displayName": "Rethiq"
+  },
+  "plugins": [
+    {
+      "name": "rethiq",
+      "source": {
+        "source": "local",
+        "path": "./plugins/rethiq"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Education & Research"
+    }
+  ]
+}

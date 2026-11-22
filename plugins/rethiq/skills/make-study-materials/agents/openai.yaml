@@ -1,0 +1,11 @@
+interface:
+  display_name: "Make study materials"
+  short_description: "Study packs and Studio items"
+  default_prompt: "Make a Rethiq study pack from my latest lecture"
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "rethiq"
+      description: "Rethiq study data"
+      transport: "streamable_http"
+      url: "https://mcp.rethiq.io/mcp"

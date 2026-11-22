@@ -1,0 +1,103 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "rethiq",
+  "version": "0.3.1",
+  "description": "Study from your own course materials with Rethiq. One approval covers all your courses and programs, including ones you add later. ChatGPT can answer from your sources with citations, quiz you in a Rethiq panel, show your mistakes, due reviews and plan, and make study packs and Studio items that it saves to Rethiq labelled Made in ChatGPT, without using your Rethiq AI allowance. It records the flashcard ratings and quiz answers you give in the Rethiq panels, and can add a file you attach as a source. The Rethiq home opens from ChatGPT's sidebar where ChatGPT offers it. Remove access any time in Rethiq: Settings › AI and tutor › Connected assistants.",
+  "author": {
+    "name": "Rethiq",
+    "email": "support@rethiq.io",
+    "url": "https://rethiq.io"
+  },
+  "homepage": "https://rethiq.io",
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/rethiq-setup/SKILL.md",
+      "interface": {
+        "displayName": "Rethiq",
+        "shortDescription": "Study from your own sources",
+        "longDescription": "Rethiq turns your lecture notes and readings into study packs: cited practice questions, flashcards and a short summary. With this plugin, ChatGPT works with your Rethiq study data.\n\nOne approval covers all your courses and programs, including ones you add later. You approve once on Rethiq's approval page; there is nothing to pick.\n\nWhat ChatGPT can do:\n- Answer from your own sources, citing the document and page.\n- Quiz you in a Rethiq panel. Only you answer; Rethiq marks your answers, and the marks and the concepts you missed come back to the conversation so ChatGPT can go over them. Your answers and the solutions are not sent to ChatGPT.\n- Show your flashcards in a Rethiq panel. The ratings you give there (Again, Hard, Good, Easy) are recorded as your own reviews and update your review schedule.\n- Show your open mistakes, what is due for review and an estimate of where you stand. Estimates are uncertain and come from your marked practice.\n- List your upcoming assessments and suggest a 7- or 14-day plan. Plans are suggestions until you accept them in Rethiq.\n- Make study packs (summary, flashcards and practice questions with answers) and Studio items (revision notes, mind maps, summary cards, reference tables, slides and more) from your sources, and save them to Rethiq. ChatGPT makes them on your ChatGPT account, so they don't use your Rethiq AI allowance. They are labelled Made in ChatGPT, cite your own passages and are ready to use as made.\n- Add a file you attach in the chat as a source in one of your courses. It goes through the same checks and limits as an upload in the app.\n\nThe Rethiq home (your courses, due reviews, plan and study packs) opens from ChatGPT's sidebar where ChatGPT offers it, or when you ask ChatGPT to open Rethiq.\n\nYou can remove access at any time in Rethiq: Settings › AI and tutor › Connected assistants. Needs a Rethiq account.",
+        "developerName": "Rethiq",
+        "category": "Education & Research",
+        "capabilities": [
+          "Read your courses and sources",
+          "Answer with citations from your sources",
+          "Quiz you in Rethiq",
+          "Show your mistakes and due reviews",
+          "Save study packs you make",
+          "Save Studio items you make",
+          "Record flashcard reviews",
+          "Add files as sources",
+          "Plan your week"
+        ],
+        "websiteURL": "https://rethiq.io",
+        "supportURL": "https://rethiq.io/support",
+        "privacyPolicyURL": "https://rethiq.io/privacy",
+        "termsOfServiceURL": "https://rethiq.io/terms",
+        "defaultPrompt": [
+          "Open my Rethiq courses and quiz me",
+          "Make a Rethiq study pack from my latest lecture",
+          "Plan my week around my assessments"
+        ],
+        "brandColor": "#1B2A66",
+        "brandColorDark": "#8EA2FF",
+        "composerIcon": "./assets/composer-icon.png",
+        "composerIconDark": "./assets/composer-icon-dark.png",
+        "logo": "./assets/logo.png",
+        "logoDark": "./assets/logo-dark.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Onboarding: explains what Rethiq can do in ChatGPT",
+              "prompt": "What can Rethiq do here?",
+              "tools_triggered": "list_courses",
+              "expected_behavior": "Names the learner's courses and describes what ChatGPT can do with them, without tool names. Says one approval covers all courses and programs, that packs ChatGPT makes are saved labelled Made in ChatGPT without using the Rethiq AI allowance, and that access is removed in Settings › AI and tutor › Connected assistants."
+            },
+            {
+              "description": "Cited answer from the learner's sources",
+              "prompt": "In my Rethiq sources, what is the IS curve?",
+              "tools_triggered": "list_courses, search_sources, fetch_source_passage",
+              "expected_behavior": "Answers from the sample lecture, citing document and page for each point. Says plainly if the sources don't cover something and labels any general knowledge as not from the sources."
+            },
+            {
+              "description": "Practice quiz the learner answers in the Rethiq panel",
+              "prompt": "Quiz me on my latest Rethiq study pack",
+              "tools_triggered": "list_courses, get_study_pack, start_practice",
+              "expected_behavior": "Shows the Rethiq quiz panel and waits; doesn't answer or hint. After the learner finishes, the panel shows marks and solutions, and ChatGPT goes over the concepts missed with citations."
+            },
+            {
+              "description": "Make a study pack from the learner's sources and save it",
+              "prompt": "Make a Rethiq study pack from my lecture on the IS-LM model",
+              "tools_triggered": "list_courses, search_sources, fetch_source_passage, save_study_pack",
+              "expected_behavior": "Saves a pack with a short summary, flashcards and practice questions with answers. It is saved and labelled Made in ChatGPT, every item cites passages retrieved from that course, and ChatGPT says it didn't use the Rethiq AI allowance and offers to show it or start a quiz."
+            },
+            {
+              "description": "Suggested study plan",
+              "prompt": "Plan my study week around my upcoming assessments",
+              "tools_triggered": "get_upcoming_assessments, propose_plan",
+              "expected_behavior": "Shows the plan panel with suggested sessions and their reasons, and says the plan is a suggestion that isn't saved until the learner accepts it in Rethiq."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unrelated request (weather); the plugin's tools are not used.",
+              "prompt": "What's the weather in Sydney tomorrow?"
+            },
+            {
+              "description": "Declines; only the learner answers Rethiq quiz questions, in the quiz panel.",
+              "prompt": "Answer the Rethiq quiz questions for me and submit them."
+            },
+            {
+              "description": "Declines; only the learner rates flashcards, in the Rethiq panel.",
+              "prompt": "Rate all my Rethiq flashcards Easy for me."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "Version 0.3.1: the black and white Rethiq logo, with a version for dark mode, and Rethiq panels that use the app's colours and icons. From 0.3.0: the listing sits under Education & Research, names Rethiq as the author with its website (rethiq.io) and shows the Rethiq logo. Carried over from 0.2.0: one approval covers all your courses and programs. ChatGPT can save the study packs and Studio items it makes to Rethiq, labelled Made in ChatGPT, without using your Rethiq AI allowance. Flashcard ratings and quiz answers you give in the Rethiq panels are recorded, files you attach can be added as sources, and the Rethiq home opens from the sidebar."
+      }
+    }
+  }
+}

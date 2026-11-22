@@ -1,0 +1,11 @@
+interface:
+  display_name: "Review my gaps"
+  short_description: "Your mistakes and due reviews"
+  default_prompt: "What am I getting wrong in my Rethiq course?"
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "rethiq"
+      description: "Rethiq study data"
+      transport: "streamable_http"
+      url: "https://mcp.rethiq.io/mcp"

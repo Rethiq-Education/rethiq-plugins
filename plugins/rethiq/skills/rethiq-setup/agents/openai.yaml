@@ -1,0 +1,11 @@
+interface:
+  display_name: "Set up Rethiq"
+  short_description: "Check the connection and what it can do"
+  default_prompt: "What can Rethiq do here?"
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "rethiq"
+      description: "Rethiq study data"
+      transport: "streamable_http"
+      url: "https://mcp.rethiq.io/mcp"

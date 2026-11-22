@@ -1,0 +1,11 @@
+interface:
+  display_name: "Study from my sources"
+  short_description: "Cited answers from your course files"
+  default_prompt: "What do my Rethiq sources say about this topic?"
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "rethiq"
+      description: "Rethiq study data"
+      transport: "streamable_http"
+      url: "https://mcp.rethiq.io/mcp"
