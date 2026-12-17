@@ -1,6 +1,6 @@
 interface:
   display_name: "Review my gaps"
-  short_description: "Your mistakes and due reviews"
+  short_description: "Your mistakes and weak topics"
   default_prompt: "What am I getting wrong in my Rethiq course?"
 dependencies:
   tools:

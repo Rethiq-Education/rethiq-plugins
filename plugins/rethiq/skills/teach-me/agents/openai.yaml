@@ -1,7 +1,7 @@
 interface:
-  display_name: "Plan my week"
-  short_description: "A suggested study week"
-  default_prompt: "Plan my week around my assessments"
+  display_name: "Teach me"
+  short_description: "Learn a topic step by step"
+  default_prompt: "Teach me the next topic in my Rethiq course"
 dependencies:
   tools:
     - type: "mcp"
