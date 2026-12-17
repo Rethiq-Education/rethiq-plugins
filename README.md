@@ -1,8 +1,8 @@
 # Rethiq plugin marketplace
 
 The official marketplace for the [Rethiq](https://rethiq.io) plugin for ChatGPT and Codex.
-Rethiq turns your own lecture notes and readings into cited practice questions, flashcards,
-study packs and plans. The plugin lets ChatGPT work with your Rethiq study data.
+Rethiq turns your own lecture notes and readings into cited practice questions, flashcards
+and study packs. The plugin lets ChatGPT work with your Rethiq study data.
 
 ## Add the marketplace
 
