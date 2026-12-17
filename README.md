@@ -7,7 +7,7 @@ study packs and plans. The plugin lets ChatGPT work with your Rethiq study data.
 ## Add the marketplace
 
 ```bash
-codex plugin marketplace add anthril/rethiq-plugins
+codex plugin marketplace add Rethiq-Education/rethiq-plugins
 ```
 
 Then open the Plugins Directory in the ChatGPT desktop app (Work mode or Codex), choose
